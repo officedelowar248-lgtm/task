@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice1 - Flex</title>
+    <style>
+        * {
+            margin: 0;
+        }
+        .heading {
+            text-align: center;
+            margin: 30px auto 70px;
+            font-size: 36px;
+            color: blue;
+        }
+        .container1 {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border: 1px solid tomato;
+        }
+        .container2 {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 1px solid green;
+            margin-top: 50px;
+        }
+        .container4 {
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            border: 1px solid green;
+            margin-top: 50px;
+        }
+        .container5 {
+            display: flex;
+            flex-wrap: wrap;
+            border: 1px solid green;
+            margin-top: 50px;
+        }
+        .container6 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid green;
+            margin-top: 50px;
+        }
+        .container3 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            border: 1px solid orange;
+            margin-top: 50px;
+        }
+        .box {
+            margin: 10px;
+            padding: 20px;
+            background-color: pink;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+        .box1 {
+            margin: 10px;
+            padding: 20px;
+            background-color: pink;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            height: 50px;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="heading">Flex</h2>
+    <div class="container1">
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Sour</div>
+        <div class="box">(justify-content: space-around)</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+    </div>
+    <div class="container2">
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(justify-content: space-between)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+    </div>
+    <div class="container4">
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(justify-content: space-evenly)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+    </div>
+    <div class="container5">
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(flex-wrap: wrap)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(flex-wrap: wrap)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(flex-wrap: wrap)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+        <div class="box">Mango</div>
+        <div class="box">Banana</div>
+        <div class="box">Apple</div>
+        <div class="box">(flex-wrap: wrap)</div>
+        <div class="box">Sour</div>
+        <div class="box">Coconut</div>
+        <div class="box">Grapes</div>
+    </div>
+    <div class="container6">
+        <div class="box1">Mango</div>
+        <div class="box1">Banana</div>
+        <div class="box1">Apple</div>
+        <div class="box1">(flex-direction: column; align-items: center)</div>
+        <div class="box1">Sour</div>
+        <div class="box1">Coconut</div>
+        <div class="box1">Grapes</div>
+    </div>
+    <div class="container3">
+        <div class="box">Mango  (justify-content: center; align-items: center)</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Theme Development Curriculum</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f5f6f7;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    /* ── Print Setup ──────────────────────────────────────────── */
+    @media print {
+      body { background: #fff; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .phase-card { break-inside: avoid; }
+      .module-box { break-inside: avoid; }
+      .phase-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .module-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .phase-number { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toc-phase { break-inside: avoid; }
+      .stat-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ── Cover Page ───────────────────────────────────────────── */
+    .cover {
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a3a2a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(150, 191, 72, 0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 60%, rgba(0, 128, 96, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      background: rgba(150, 191, 72, 0.15);
+      border: 1px solid rgba(150, 191, 72, 0.4);
+      color: #96bf48;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 20px;
+      margin-bottom: 40px;
+    }
+
+    .cover-logo {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #96bf48, #5a8a1a);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(150, 191, 72, 0.3);
+    }
+
+    .cover-logo svg { width: 40px; height: 40px; fill: white; }
+
+    .cover h1 {
+      font-size: 48px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+
+    .cover h1 span { color: #96bf48; }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #96bf48, transparent);
+      margin: 0 auto 50px;
+      border-radius: 2px;
+    }
+
+    .cover-stats {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .stat-number {
+      font-size: 34px;
+      font-weight: 800;
+      color: #96bf48;
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .cover-path {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .path-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .path-dot.green { background: #96bf48; }
+    .path-dot.yellow { background: #f4a23a; }
+    .path-dot.red { background: #e05c5c; }
+
+    .path-line {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ── Table of Contents ────────────────────────────────────── */
+    .toc-page {
+      background: #fff;
+      padding: 60px 60px;
+      page-break-after: always;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #96bf48;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: #6b7280;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .toc-phase {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      transition: all 0.2s;
+    }
+
+    .toc-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #96bf48, #6a9c2a);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toc-info strong {
+      font-size: 13px;
+      color: #1a1a2e;
+      display: block;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .toc-info span {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    /* ── Main Content ─────────────────────────────────────────── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 40px;
+    }
+
+    /* ── Phase Card ───────────────────────────────────────────── */
+    .phase-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+      page-break-inside: avoid;
+    }
+
+    .phase-header {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #0d1117, #1a2a1a);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase-header::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(150, 191, 72, 0.06);
+    }
+
+    .phase-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(150, 191, 72, 0.2);
+      border: 1px solid rgba(150, 191, 72, 0.4);
+      color: #96bf48;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phase-info h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .phase-info p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .phase-body {
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Module Box ───────────────────────────────────────────── */
+    .module-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .module-title {
+      background: #f8faf5;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .module-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #96bf48;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-title span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .module-topics {
+      padding: 12px 14px;
+      list-style: none;
+    }
+
+    .module-topics li {
+      font-size: 12.5px;
+      color: #4b5563;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .module-topics li:last-child { border-bottom: none; }
+
+    .module-topics li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #96bf48;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    .doc-footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #9ca3af;
+      font-size: 12px;
+      border-top: 1px solid #e5e7eb;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .doc-footer strong { color: #96bf48; }
+
+    /* ── Progress Bar (Sticky) ────────────────────────────────── */
+    #progress-bar-container {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0d1117;
+      padding: 10px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    #progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    #progress-text {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    #reset-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.45);
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #reset-btn:hover { border-color: #e05c5c; color: #e05c5c; }
+    #progress-track {
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    #progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #96bf48, #6a9c2a);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* ── Topic Checkboxes ─────────────────────────────────────── */
+    .module-topics li::before { display: none; }
+
+    .topic-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .topic-checkbox {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-left: auto;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .topic-checkbox:checked {
+      background: #96bf48;
+      border-color: #96bf48;
+    }
+    .topic-checkbox:checked::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 0px;
+      width: 5px;
+      height: 9px;
+      border: 2px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+    .topic-done {
+      background: #f0f7e6 !important;
+      border-bottom-color: #e3f0c8 !important;
+    }
+    .topic-done .topic-label span {
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    /* ── Module Progress & Complete State ─────────────────────── */
+    .module-progress {
+      margin-left: auto;
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .module-complete { background: #e8f5d0 !important; border-bottom-color: #b8dfa0 !important; }
+    .module-complete .module-num { background: #5a8a1a !important; }
+    .module-complete .module-progress { color: #5a8a1a; }
+    .module-complete .module-progress::before { content: '✓ '; }
+
+    /* ── TOC Phase Progress ────────────────────────────────────── */
+    .toc-phase-progress {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .toc-phase-bar {
+      flex: 1;
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .toc-phase-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #96bf48, #6a9c2a);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .toc-phase-pct {
+      font-size: 10px;
+      color: #9ca3af;
+      font-weight: 700;
+      min-width: 28px;
+      text-align: right;
+    }
+    .toc-phase.toc-complete {
+      border-color: #96bf48;
+      background: #f0f7e6;
+    }
+    .toc-phase.toc-complete .toc-num {
+      background: linear-gradient(135deg, #5a8a1a, #4a7a0a);
+    }
+    .toc-phase.toc-complete .toc-phase-pct { color: #5a8a1a; }
+
+    /* ── Print: hide interactive elements ─────────────────────── */
+    @media print {
+      #progress-bar-container { display: none; }
+      .topic-checkbox { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="progress-bar-container">
+  <div id="progress-info">
+    <span id="progress-text">Loading…</span>
+    <button id="reset-btn">Reset Progress</button>
+  </div>
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Complete Learning Roadmap</div>
+
+  <div class="cover-logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15.337 23.979l7.216-1.561c.133-.029.221-.152.207-.287L20.07 3.044a.214.214 0 00-.208-.186l-2.404-.002c-.002 0-.498-1.53-.511-1.567C16.68.467 15.979 0 15.2 0c-.492 0-.981.161-1.383.453C13.68.331 13.549.076 13.312 0L7.695 1.558c.008.032.018.064.028.097l1.59 4.906-5.025 1.086L5.7 23.737c.016.12.12.213.243.213l9.394.029z"/>
+    </svg>
+  </div>
+
+  <h1>Shopify Theme<br/><span>Development</span></h1>
+  <p class="cover-subtitle">Complete Curriculum — Beginner to Advanced</p>
+  <div class="cover-divider"></div>
+
+  <div class="cover-stats">
+    <div class="stat-box">
+      <span class="stat-number">13</span>
+      <span class="stat-label">Phases</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">33</span>
+      <span class="stat-label">Modules</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">150+</span>
+      <span class="stat-label">Topics</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-number">6mo</span>
+      <span class="stat-label">Duration</span>
+    </div>
+  </div>
+
+  <div class="cover-path">
+    <div class="path-dot green"></div>
+    <span>Beginner</span>
+    <div class="path-line"></div>
+    <div class="path-dot yellow"></div>
+    <span>Intermediate</span>
+    <div class="path-line"></div>
+    <div class="path-dot red"></div>
+    <span>Advanced</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <p class="section-label">Navigation</p>
+  <h2 class="section-title">Table of Contents</h2>
+  <p class="section-desc">13 structured phases that take you from zero to professional Shopify theme developer.</p>
+
+  <div class="toc-grid">
+    <div class="toc-phase">
+      <div class="toc-num">1</div>
+      <div class="toc-info">
+        <strong>Shopify Fundamentals</strong>
+        <span>Modules 1–2 · Ecosystem & Store Structure</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">2</div>
+      <div class="toc-info">
+        <strong>Frontend Foundation</strong>
+        <span>Modules 3–5 · HTML, CSS, JavaScript</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">3</div>
+      <div class="toc-info">
+        <strong>Liquid Programming Language</strong>
+        <span>Modules 6–8 · Liquid Basics to Objects</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">4</div>
+      <div class="toc-info">
+        <strong>Shopify Theme Architecture</strong>
+        <span>Modules 9–11 · File Structure & OS 2.0</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">5</div>
+      <div class="toc-info">
+        <strong>CLI & Development Workflow</strong>
+        <span>Modules 12–13 · CLI & Git</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">6</div>
+      <div class="toc-info">
+        <strong>Building Shopify Components</strong>
+        <span>Modules 14–18 · Header to Cart</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">7</div>
+      <div class="toc-info">
+        <strong>Advanced Shopify Features</strong>
+        <span>Modules 19–22 · Metafields to Localization</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">8</div>
+      <div class="toc-info">
+        <strong>JavaScript Engineering</strong>
+        <span>Modules 23–25 · AJAX, APIs, Architecture</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">9</div>
+      <div class="toc-info">
+        <strong>Performance Optimization</strong>
+        <span>Modules 26–27 · Core Web Vitals & Advanced</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">10</div>
+      <div class="toc-info">
+        <strong>Accessibility</strong>
+        <span>Module 28 · WCAG, Keyboard, Screen Readers</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">11</div>
+      <div class="toc-info">
+        <strong>Shopify SEO</strong>
+        <span>Module 29 · Meta Tags, JSON-LD, Sitemap</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">12</div>
+      <div class="toc-info">
+        <strong>Debugging</strong>
+        <span>Module 30 · Liquid, DevTools, Monitoring</span>
+      </div>
+    </div>
+    <div class="toc-phase">
+      <div class="toc-num">13</div>
+      <div class="toc-info">
+        <strong>Advanced Theme Engineering</strong>
+        <span>Modules 31–33 · Enterprise to Marketplace</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PHASES & MODULES
+═══════════════════════════════════════════════════════════════ -->
+<div class="content">
+
+  <!-- ── PHASE 1 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">01</div>
+      <div class="phase-info">
+        <h2>Shopify Fundamentals</h2>
+        <p>Beginner · Modules 1 – 2</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">1</div>
+          <span>Shopify Ecosystem Basics</span>
+        </div>
+        <ul class="module-topics">
+          <li>What is Shopify?</li>
+          <li>Shopify Plans</li>
+          <li>Shopify Admin Overview</li>
+          <li>Products, Collections, Customers, Orders</li>
+          <li>Markets &amp; Localization</li>
+          <li>Sales Channels</li>
+          <li>Shopify Theme vs Shopify App</li>
+          <li>Shopify Partner Account Setup</li>
+          <li>Development Store Creation</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">2</div>
+          <span>Shopify Store Structure</span>
+        </div>
+        <ul class="module-topics">
+          <li>Store Architecture</li>
+          <li>How Themes Work</li>
+          <li>Theme Installation</li>
+          <li>Theme Customization</li>
+          <li>Online Store Navigation</li>
+          <li>Pages and Blogs</li>
+          <li>Menus and Navigation</li>
+          <li>Files &amp; Assets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 2 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">02</div>
+      <div class="phase-info">
+        <h2>Frontend Foundation</h2>
+        <p>Beginner · Modules 3 – 5</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">3</div>
+          <span>HTML for Shopify</span>
+        </div>
+        <ul class="module-topics">
+          <li>Semantic HTML</li>
+          <li>Forms</li>
+          <li>Accessibility Basics</li>
+          <li>SEO-Friendly Markup</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">4</div>
+          <span>CSS &amp; Responsive Design</span>
+        </div>
+        <ul class="module-topics">
+          <li>Flexbox</li>
+          <li>CSS Grid</li>
+          <li>Responsive Layout</li>
+          <li>Mobile First Design</li>
+          <li>Animations</li>
+          <li>CSS Variables</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">5</div>
+          <span>JavaScript Fundamentals</span>
+        </div>
+        <ul class="module-topics">
+          <li>DOM Manipulation</li>
+          <li>Events</li>
+          <li>Fetch API</li>
+          <li>Async / Await</li>
+          <li>ES6+</li>
+          <li>Modules</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 3 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">03</div>
+      <div class="phase-info">
+        <h2>Liquid Programming Language</h2>
+        <p>Beginner → Intermediate · Modules 6 – 8</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">6</div>
+          <span>Liquid Fundamentals</span>
+        </div>
+        <ul class="module-topics">
+          <li>What is Liquid</li>
+          <li>Output Tags {{ }}</li>
+          <li>Logic Tags {% %}</li>
+          <li>Objects</li>
+          <li>Filters</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">7</div>
+          <span>Liquid Advanced</span>
+        </div>
+        <ul class="module-topics">
+          <li>Loops</li>
+          <li>Conditions</li>
+          <li>Assign &amp; Capture</li>
+          <li>Render</li>
+          <li>Pagination</li>
+          <li>Performance Optimization</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">8</div>
+          <span>Shopify Liquid Objects</span>
+        </div>
+        <ul class="module-topics">
+          <li>Product Object</li>
+          <li>Collection Object</li>
+          <li>Cart Object</li>
+          <li>Customer Object</li>
+          <li>Shop Object</li>
+          <li>Variant Object</li>
+          <li>Metaobjects</li>
+          <li>Metafields</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 4 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">04</div>
+      <div class="phase-info">
+        <h2>Shopify Theme Architecture</h2>
+        <p>Intermediate · Modules 9 – 11</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">9</div>
+          <span>Theme File Structure</span>
+        </div>
+        <ul class="module-topics">
+          <li>layout/</li>
+          <li>templates/</li>
+          <li>sections/</li>
+          <li>snippets/</li>
+          <li>assets/</li>
+          <li>config/</li>
+          <li>locales/</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">10</div>
+          <span>Online Store 2.0</span>
+        </div>
+        <ul class="module-topics">
+          <li>JSON Templates</li>
+          <li>Dynamic Sections</li>
+          <li>App Blocks</li>
+          <li>Theme Blocks</li>
+          <li>Schema Settings</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">11</div>
+          <span>Theme Customizer</span>
+        </div>
+        <ul class="module-topics">
+          <li>Theme Editor</li>
+          <li>Dynamic Settings</li>
+          <li>Merchant Experience</li>
+          <li>Section Configuration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 5 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">05</div>
+      <div class="phase-info">
+        <h2>CLI &amp; Development Workflow</h2>
+        <p>Intermediate · Modules 12 – 13</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">12</div>
+          <span>Shopify CLI</span>
+        </div>
+        <ul class="module-topics">
+          <li>Install Shopify CLI</li>
+          <li>Theme Commands</li>
+          <li>Local Development</li>
+          <li>Theme Pull</li>
+          <li>Theme Push</li>
+          <li>Theme Deploy</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">13</div>
+          <span>Git Workflow</span>
+        </div>
+        <ul class="module-topics">
+          <li>Git Basics</li>
+          <li>GitHub</li>
+          <li>Branch Strategy</li>
+          <li>Version Control</li>
+          <li>Collaboration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 6 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">06</div>
+      <div class="phase-info">
+        <h2>Building Shopify Components</h2>
+        <p>Intermediate · Modules 14 – 18</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">14</div>
+          <span>Header Development</span>
+        </div>
+        <ul class="module-topics">
+          <li>Logo</li>
+          <li>Navigation Menu</li>
+          <li>Mega Menu</li>
+          <li>Mobile Menu</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">15</div>
+          <span>Footer Development</span>
+        </div>
+        <ul class="module-topics">
+          <li>Footer Menus</li>
+          <li>Newsletter</li>
+          <li>Social Links</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">16</div>
+          <span>Product Components</span>
+        </div>
+        <ul class="module-topics">
+          <li>Product Card</li>
+          <li>Product Grid</li>
+          <li>Product Page</li>
+          <li>Variant Picker</li>
+          <li>Product Gallery</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">17</div>
+          <span>Collection Components</span>
+        </div>
+        <ul class="module-topics">
+          <li>Collection Grid</li>
+          <li>Filters</li>
+          <li>Sorting</li>
+          <li>Pagination</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">18</div>
+          <span>Cart Development</span>
+        </div>
+        <ul class="module-topics">
+          <li>Cart Drawer</li>
+          <li>Cart Page</li>
+          <li>AJAX Cart</li>
+          <li>Cart Notes</li>
+          <li>Cart Upsells</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 7 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">07</div>
+      <div class="phase-info">
+        <h2>Advanced Shopify Features</h2>
+        <p>Intermediate → Advanced · Modules 19 – 22</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">19</div>
+          <span>Metafields</span>
+        </div>
+        <ul class="module-topics">
+          <li>Product Metafields</li>
+          <li>Collection Metafields</li>
+          <li>Dynamic Sources</li>
+          <li>Custom Content</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">20</div>
+          <span>Metaobjects</span>
+        </div>
+        <ul class="module-topics">
+          <li>Custom Content Models</li>
+          <li>Reusable Components</li>
+          <li>Dynamic Data</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">21</div>
+          <span>Search &amp; Discovery</span>
+        </div>
+        <ul class="module-topics">
+          <li>Shopify Search</li>
+          <li>Predictive Search</li>
+          <li>Filters</li>
+          <li>Recommendations</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">22</div>
+          <span>Localization</span>
+        </div>
+        <ul class="module-topics">
+          <li>Multi-language</li>
+          <li>Multi-currency</li>
+          <li>Shopify Markets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 8 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">08</div>
+      <div class="phase-info">
+        <h2>Shopify JavaScript Engineering</h2>
+        <p>Advanced · Modules 23 – 25</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">23</div>
+          <span>AJAX API</span>
+        </div>
+        <ul class="module-topics">
+          <li>Cart API</li>
+          <li>Product API</li>
+          <li>Collection API</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">24</div>
+          <span>Storefront APIs</span>
+        </div>
+        <ul class="module-topics">
+          <li>GraphQL Basics</li>
+          <li>Storefront API</li>
+          <li>Headless Introduction</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">25</div>
+          <span>Theme JS Architecture</span>
+        </div>
+        <ul class="module-topics">
+          <li>Modular JS</li>
+          <li>Component Architecture</li>
+          <li>Event Systems</li>
+          <li>Performance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 9 ─────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">09</div>
+      <div class="phase-info">
+        <h2>Theme Performance Optimization</h2>
+        <p>Advanced · Modules 26 – 27</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">26</div>
+          <span>Shopify Performance</span>
+        </div>
+        <ul class="module-topics">
+          <li>Core Web Vitals</li>
+          <li>Lighthouse</li>
+          <li>Lazy Loading</li>
+          <li>Asset Optimization</li>
+          <li>Image Optimization</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">27</div>
+          <span>Advanced Performance</span>
+        </div>
+        <ul class="module-topics">
+          <li>Critical CSS</li>
+          <li>Code Splitting</li>
+          <li>Deferred Scripts</li>
+          <li>Render Optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 10 ────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">10</div>
+      <div class="phase-info">
+        <h2>Shopify Theme Accessibility</h2>
+        <p>Advanced · Module 28</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">28</div>
+          <span>Accessibility</span>
+        </div>
+        <ul class="module-topics">
+          <li>WCAG Basics</li>
+          <li>Keyboard Navigation</li>
+          <li>Screen Readers</li>
+          <li>Accessible Forms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 11 ────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">11</div>
+      <div class="phase-info">
+        <h2>Shopify SEO</h2>
+        <p>Advanced · Module 29</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">29</div>
+          <span>Shopify SEO</span>
+        </div>
+        <ul class="module-topics">
+          <li>Meta Tags</li>
+          <li>Structured Data</li>
+          <li>JSON-LD</li>
+          <li>Sitemap</li>
+          <li>Canonical URLs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 12 ────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">12</div>
+      <div class="phase-info">
+        <h2>Shopify Theme Debugging</h2>
+        <p>Advanced · Module 30</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">30</div>
+          <span>Debugging</span>
+        </div>
+        <ul class="module-topics">
+          <li>Liquid Debugging</li>
+          <li>Theme Inspector</li>
+          <li>Browser DevTools</li>
+          <li>Performance Monitoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PHASE 13 ────────────────────────────────────────────── -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div class="phase-number">13</div>
+      <div class="phase-info">
+        <h2>Advanced Theme Engineering</h2>
+        <p>Expert · Modules 31 – 33</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">31</div>
+          <span>Enterprise Theme Architecture</span>
+        </div>
+        <ul class="module-topics">
+          <li>Reusable Sections</li>
+          <li>Reusable Snippets</li>
+          <li>Theme Scalability</li>
+          <li>Large Store Architecture</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">32</div>
+          <span>Theme Design Patterns</span>
+        </div>
+        <ul class="module-topics">
+          <li>Component-Based Development</li>
+          <li>Atomic Design</li>
+          <li>Theme Systems</li>
+        </ul>
+      </div>
+      <div class="module-box">
+        <div class="module-title">
+          <div class="module-num">33</div>
+          <span>Shopify Theme Marketplace</span>
+        </div>
+        <ul class="module-topics">
+          <li>Theme Store Requirements</li>
+          <li>Performance Standards</li>
+          <li>Accessibility Standards</li>
+          <li>Submission Process</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<div class="doc-footer">
+  <p><strong>Shopify Theme Development Curriculum</strong> · 13 Phases · 33 Modules · 150+ Topics</p>
+  <p style="margin-top:6px;">Beginner → Intermediate → Advanced → Expert</p>
+</div>
+
+<script>
+(function () {
+  var PREFIX = 'shopify_';
+
+  function getKey(moduleNum, idx) { return PREFIX + 'M' + moduleNum + '_T' + idx; }
+  function isChecked(key) { return localStorage.getItem(key) === '1'; }
+  function persist(key, val) {
+    if (val) { localStorage.setItem(key, '1'); } else { localStorage.removeItem(key); }
+  }
+
+  function updateModuleProgress(box) {
+    var checkboxes = box.querySelectorAll('.topic-checkbox');
+    var total = checkboxes.length, done = 0;
+    checkboxes.forEach(function (cb) { if (cb.checked) done++; });
+    box.querySelector('.module-progress').textContent = done + ' / ' + total;
+    var titleEl = box.querySelector('.module-title');
+    if (done === total && total > 0) {
+      titleEl.classList.add('module-complete');
+    } else {
+      titleEl.classList.remove('module-complete');
+    }
+  }
+
+  function updateOverallProgress() {
+    var all = document.querySelectorAll('.topic-checkbox');
+    var total = all.length, done = 0;
+    all.forEach(function (cb) { if (cb.checked) done++; });
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progress-text').textContent =
+      done + ' / ' + total + ' topics completed (' + pct + '%)';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var moduleBoxes = document.querySelectorAll('.module-box');
+    var phaseCards  = document.querySelectorAll('.phase-card');
+    var tocPhases   = document.querySelectorAll('.toc-phase');
+
+    // Inject mini progress bar into each TOC item
+    tocPhases.forEach(function (tocItem) {
+      var info = tocItem.querySelector('.toc-info');
+      var div  = document.createElement('div');
+      div.className = 'toc-phase-progress';
+      div.innerHTML = '<div class="toc-phase-bar"><div class="toc-phase-fill"></div></div>'
+                    + '<span class="toc-phase-pct">0%</span>';
+      info.appendChild(div);
+    });
+
+    function updateTocProgress() {
+      phaseCards.forEach(function (card, i) {
+        if (!tocPhases[i]) return;
+        var cbs = card.querySelectorAll('.topic-checkbox');
+        var total = cbs.length, done = 0;
+        cbs.forEach(function (cb) { if (cb.checked) done++; });
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var toc = tocPhases[i];
+        toc.querySelector('.toc-phase-fill').style.width = pct + '%';
+        toc.querySelector('.toc-phase-pct').textContent  = pct + '%';
+        if (done === total && total > 0) { toc.classList.add('toc-complete'); }
+        else { toc.classList.remove('toc-complete'); }
+      });
+    }
+
+    moduleBoxes.forEach(function (box) {
+      var moduleNum = box.querySelector('.module-num').textContent.trim();
+
+      var badge = document.createElement('span');
+      badge.className = 'module-progress';
+      box.querySelector('.module-title').appendChild(badge);
+
+      box.querySelectorAll('.module-topics li').forEach(function (li, idx) {
+        var key = getKey(moduleNum, idx);
+        var text = li.textContent;
+        li.textContent = '';
+
+        var label = document.createElement('label');
+        label.className = 'topic-label';
+
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'topic-checkbox';
+        cb.checked = isChecked(key);
+
+        var textSpan = document.createElement('span');
+        textSpan.textContent = text;
+
+        label.appendChild(textSpan);
+        label.appendChild(cb);
+        li.appendChild(label);
+
+        if (cb.checked) li.classList.add('topic-done');
+
+        cb.addEventListener('change', function () {
+          persist(key, cb.checked);
+          if (cb.checked) { li.classList.add('topic-done'); } else { li.classList.remove('topic-done'); }
+          updateModuleProgress(box);
+          updateOverallProgress();
+          updateTocProgress();
+        });
+      });
+
+      updateModuleProgress(box);
+    });
+
+    updateOverallProgress();
+    updateTocProgress();
+
+    document.getElementById('reset-btn').addEventListener('click', function () {
+      if (!confirm('Reset all progress? This cannot be undone.')) return;
+      Object.keys(localStorage)
+        .filter(function (k) { return k.indexOf(PREFIX) === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+      document.querySelectorAll('.topic-checkbox').forEach(function (cb) {
+        cb.checked = false;
+        var li = cb.closest('li');
+        if (li) li.classList.remove('topic-done');
+      });
+      moduleBoxes.forEach(function (box) { updateModuleProgress(box); });
+      updateOverallProgress();
+      updateTocProgress();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

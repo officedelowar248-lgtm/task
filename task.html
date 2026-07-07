@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            background-color: red;
+            border: 1px solid #f70808;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #f70808;
+
+        }
+
+        .container-1 {
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(231, 225, 225);
+            justify-content: space-between;
+            align-items: center;
+            /* height: 100px; */
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 500px;
+        }
+
+        .fruit-1 {
+            background-color: rgb(255, 255, 255);
+            border: 2px solid #f70808;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            font-size: 30px;
+        }
+
+        .fruit-2 {
+            background-color: rgb(255, 255, 255);
+            border: 2px solid #f70808;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mango {
+            background-color: rgb(255, 255, 255);
+            /* border: 1px solid #f70808; */
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .banana {
+            background-color: rgb(255, 255, 255);
+            border: 2px solid #f70808;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banana1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 50%;
+            font-size: 30px;
+        }
+
+        .Banana1A {
+            border: 1px solid #f70808;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            height: 100%;
+        }
+
+        .Banana1B {
+            border: 1px solid #e71111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            height: 100%;
+        }
+
+        .banana2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 50%;
+            font-size: 30px;
+        }
+
+        .container-2 {
+            background-color: rgb(212, 147, 147);
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 500px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .apple {
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .apple1 {
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 33.33%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .apple2 {
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 33.33%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .apple3 {
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 33.33%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 30px;
+        }
+
+        .apple3A {
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* font-size: 30px; */
+        }
+
+        .apple3B {
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* font-size: 30px; */
+        }
+
+        .orange {
+            border: 1px solid #f70808;
+            width: 25%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .grapes {
+            border: 1px solid #f70808;
+            width: 25%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grapes1 {
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .grapes2 {
+            border: 1px solid #f70808;
+            width: 100%;
+            height: 50%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 30px;
+        }
+
+        .grapes2A {
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .grapes2B {
+            border: 1px solid #f70808;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .container-1 {
+                width: 100%;
+                border: 1px solid #f70808;
+            }
+
+            .container-2 {
+                width: 100%;
+                border: 1px solid #f70808;
+            }
+
+            .banana1 {
+                font-size: 20px;
+            }
+
+            .apple3 {
+                font-size: 20px;
+            }
+
+            .orange {
+                font-size: 20px;
+            }
+
+            .grapes1 {
+                font-size: 20px;
+
+            }
+
+            .grapes2 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Fruits in Bangladesh</h2>
+    <div class="container">
+        <div class="container-1">
+            <div class="fruit-1">
+                Jack-fruit
+            </div>
+            <div class="fruit-2">
+                <div class="mango">
+                    Mango
+                </div>
+                <div class="banana">
+                    <div class="banana1">
+                        <div class="Banana1A">Banana1A</div>
+                        <div class="Banana1B">Banana1B</div>
+                    </div>
+                    <div class="banana2">Banana2</div>
+                </div>
+            </div>
+        </div>
+        <div class="container-2">
+            <div class="apple">
+                <div class="apple1">
+                    Apple1
+                </div>
+                <div class="apple2">
+                    Apple2
+                </div>
+                <div class="apple3">
+                    <div class="apple3A">Apple3A</div>
+                    <div class="apple3B">Apple3B</div>
+                </div>
+            </div>
+            <div class="orange">
+                Orange
+            </div>
+            <div class="grapes">
+                <div class="grapes1">
+                    Grapes1
+                </div>
+                <div class="grapes2">
+                    <div class="grapes2A">Grapes2A</div>
+                    <div class="grapes2B">Grapes2B</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
